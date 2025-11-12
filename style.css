@@ -1,0 +1,133 @@
+/* -------------------- إعداد الخلفية الأساسي والتأثيرات العامة -------------------- */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden; 
+}
+
+#background-scene {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    /* خلفية متدرجة (جبال باهتة وخضرة عميقة) */
+    background: linear-gradient(to top, #2C5F2D 0%, #4CAF50 40%, #8BC34A 70%, #B2DFDB 100%); 
+}
+
+#scene-vignette {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: inset 0 0 10vw rgba(0, 0, 0, 0.4);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* -------------------- تأثير كلمة "HEBA" (تم رفعه ليصبح أمام الوردة) -------------------- */
+#heba-text {
+    position: absolute;
+    top: 35%; /* تم رفعه فوق المنتصف بقليل */
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    font-size: 8vw; /* حجم أصغر قليلاً ليتناسب مع موقع الوردة */
+    font-family: 'Georgia', serif;
+    color: rgba(255, 192, 203, 0.8); /* لون أوضح */
+    z-index: 15; /* أمام الوردات */
+    opacity: 0;
+    animation: fadeInText 4s ease-out 5s forwards;
+}
+
+@keyframes fadeInText {
+    to { opacity: 1; }
+}
+
+/* -------------------- حاوية الوردات (نقطة الانطلاق المشتركة) -------------------- */
+#garden-container {
+    position: absolute;
+    bottom: 0%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+}
+
+.rose {
+    position: absolute;
+    bottom: 0;
+    width: 1.5vw; /* زيادة عرض الساق */
+    height: 0;
+    opacity: 1;
+    transform-origin: bottom center; 
+    z-index: 10;
+}
+
+/* -------------------- تصميم الأغصان (الساق الطويلة والسميكة) -------------------- */
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%; 
+    height: 65vh; /* **زيادة الطول ليتجاوز المنتصف** */
+    background-color: #008000;
+    border-radius: 50% / 0 0 100% 100%; /* نهاية مدببة قليلاً */
+    box-shadow: inset -0.1vw 0 0.3vw rgba(0, 0, 0, 0.3);
+    transform: scaleY(0); 
+    transform-origin: bottom;
+}
+
+/* -------------------- تصميم البرعم (الوردة المغلقة) -------------------- */
+.bud-container {
+    position: absolute;
+    bottom: 65vh; /* توضع في أعلى الساق */
+    left: -3.5vw; /* لمركزتها على الساق السميكة */
+    width: 7vw;
+    height: 7vw;
+    transform: scale(0) rotate(0deg); 
+    transform-origin: center;
+    opacity: 0;
+}
+
+.bud {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    /* شكل برعم وردة مغلق باستخدام قص الزوايا */
+    background: #FF0000; 
+    border-radius: 40% 40% 60% 60%;
+    box-shadow: inset 0 0 1vw rgba(0, 0, 0, 0.5), 0 0 1vw rgba(255, 0, 0, 0.5);
+    border-top: 0.5vw solid #CC0000; /* تحديد علوي */
+}
+
+/* -------------------- تصميم الأوراق الخضراء (الواقعية) -------------------- */
+.leaf {
+    position: absolute;
+    width: 4vw;
+    height: 2.5vw;
+    background: #1A521A; /* أخضر غامق */
+    border-radius: 0 50% 50% 0; /* شكل ورقة */
+    box-shadow: 0 0 0.2vw rgba(0, 0, 0, 0.5);
+    z-index: 12;
+}
+
+/* توزيع الأوراق على الساق (تم تحديد مواقعها في JS) */
+.leaf-left { transform: rotate(-30deg); }
+.leaf-right { transform: rotate(30deg); }
+
+
+/* -------------------- Keyframes (النمو والانتشار) -------------------- */
+
+@keyframes spreadRose {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(var(--x-offset) - 50%)) rotate(var(--rotation)); }
+}
+
+@keyframes budGrowth {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
